@@ -1,0 +1,153 @@
+{
+  "name": "Alex Rivera",
+  "role_headline": "AI / LLM Engineer  |  Senior Software Engineer",
+  "github_url": "https://github.com/alex-rivera-example",
+  "github_display": "github.com/alex-rivera-example",
+  "summary": "Software engineer and AI/LLM builder with 8 years of experience across web platforms and developer tooling: coding-agent workflows, retrieval over internal documentation, evaluation suites, and assistants that ask a person before they act.",
+  "ai_skills": [
+    "Agent Harnesses",
+    "Eval Harnesses",
+    "MCP Servers",
+    "LangGraph",
+    "Vector Embeddings",
+    "Tool Calling",
+    "RAG",
+    "Token Optimisation",
+    "AGENTS.md",
+    "Local LLMs",
+    "Python",
+    "SQLite FTS5",
+    "OAuth 2.1"
+  ],
+  "engineering_groups": [
+    {
+      "label": "Languages",
+      "items": "Python, TypeScript, Go, Java, Kotlin, SQL"
+    },
+    {
+      "label": "Frameworks",
+      "items": "FastAPI, Node.js, React, PyTorch, Docker, Kubernetes"
+    },
+    {
+      "label": "Cloud & DevOps",
+      "items": "AWS, GCP, Azure, GitHub Actions, Terraform, Jira, Git"
+    }
+  ],
+  "recent_experience": [
+    {
+      "company": "Northwind Retail Labs",
+      "dates": "2023 – Present",
+      "title": "Senior AI Engineer",
+      "bullets": [
+        {
+          "lead": "Coding-Agent Playbooks",
+          "text": "Wrote shared instructions and review checks that help several teams use coding agents consistently on their storefront services."
+        },
+        {
+          "lead": "Product Search Assistant",
+          "text": "Built a retrieval assistant over catalogue and policy documents that cites its sources in every answer."
+        },
+        {
+          "lead": "Evaluation Suite",
+          "text": "Added regression tests for prompts and tools so model upgrades are compared before release."
+        }
+      ]
+    },
+    {
+      "company": "Contoso Hospitality Software",
+      "dates": "2020 – 2023",
+      "title": "Software Engineer",
+      "bullets": [
+        {
+          "lead": "Booking Platform",
+          "text": "Built booking and payment APIs in TypeScript and Go for restaurant and event venues."
+        },
+        {
+          "lead": "Support Drafting Tool",
+          "text": "Shipped a tool that drafts replies to booking questions for a person to check and send."
+        },
+        {
+          "lead": "Release Automation",
+          "text": "Moved deployments to a pipeline with staged rollouts and one-step rollback."
+        }
+      ]
+    }
+  ],
+  "featured_projects": [
+    {
+      "name": "RecipeBox — Cooking Assistant",
+      "dates": "2025",
+      "subtitle": "Open Source  |  Python, SQLite",
+      "description": "Command-line assistant that searches a personal recipe collection and builds a weekly shopping list, with tests for unit conversions.",
+      "metrics": [
+        {
+          "value": "300",
+          "label": "sample recipes"
+        },
+        {
+          "value": "45",
+          "label": "automated tests"
+        }
+      ],
+      "url": "https://github.com/alex-rivera-example/recipe-box"
+    }
+  ],
+  "prior_experience": [
+    {
+      "company": "Fabrikam Education",
+      "dates": "2018 – 2020",
+      "title": "Web Developer",
+      "bullets": [
+        {
+          "lead": "Course Portal",
+          "text": "Built enrolment and timetable pages used by students and teachers."
+        },
+        {
+          "lead": "Accessibility",
+          "text": "Fixed keyboard navigation and screen-reader labels across the portal."
+        }
+      ]
+    },
+    {
+      "company": "Tailwind Travel",
+      "dates": "2017 – 2018",
+      "title": "Junior Developer",
+      "bullets": [
+        {
+          "lead": "Itinerary App",
+          "text": "Added offline itineraries and automated UI tests to a travel planning app."
+        }
+      ]
+    }
+  ],
+  "earlier_experience": [
+    {
+      "company": "Alpine Outdoor Co",
+      "dates": "2016 – 2017",
+      "title": "Intern Developer",
+      "keywords": "Online store pages, inventory spreadsheet imports, basic reporting scripts."
+    },
+    {
+      "company": "Orbit Library Service",
+      "dates": "2015 – 2016",
+      "title": "IT Assistant",
+      "keywords": "Catalogue clean-up, helpdesk tickets, staff training guides."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Information Technology",
+      "school": "Sample University",
+      "dates": "2014 – 2017"
+    },
+    {
+      "degree": "Certificate in Cloud Computing",
+      "school": "Example Institute",
+      "dates": "2021"
+    }
+  ],
+  "patent_and_thesis": {
+    "thesis": "Sample Capstone: A timetable planner for community sports clubs."
+  },
+  "footer_note": "Comfortable with code review, technical writing, mentoring new developers and explaining trade-offs to non-technical teams."
+}

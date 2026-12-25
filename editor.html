@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Open Resume Editor</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; background: #0f172a; color: #e2e8f0; display: grid; grid-template-columns: 380px 1fr; height: 100vh; }
+    aside { background: #1e293b; border-right: 1px solid #334155; padding: 16px; overflow-y: auto; }
+    h1 { font-size: 16px; margin: 0 0 4px 0; color: #fff; }
+    .sub { font-size: 12px; color: #94a3b8; margin: 0 0 14px 0; }
+    label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin: 10px 0 4px; font-weight: 700; }
+    input, textarea { width: 100%; background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 5px; padding: 7px 9px; font-size: 13px; font-family: inherit; }
+    textarea { min-height: 70px; resize: vertical; }
+    .btn-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    button { background: #0ea5e9; color: #fff; border: none; padding: 8px 12px; border-radius: 5px; font-weight: 600; font-size: 12px; cursor: pointer; }
+    button.sec { background: #334155; }
+    .preview-wrap { background: #cbd5e1; padding: 20px; overflow: auto; display: flex; justify-content: center; }
+    .sheet { background: #fff; color: #1e293b; width: 210mm; min-height: 297mm; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    .hero { background: #162436; color: #fff; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #0ea5e9; }
+    .hero h2 { margin: 0; font-size: 22pt; }
+    .hero .role { color: #bae6fd; font-size: 10pt; font-weight: 600; text-transform: uppercase; margin-top: 3px; }
+    .hero .contact { text-align: right; font-size: 9pt; line-height: 1.5; color: #e2e8f0; }
+    .grid { display: grid; grid-template-columns: 31% 69%; }
+    .sb { background: #f8fafc; border-right: 1px solid #e2e8f0; padding: 16px; min-height: 240mm; }
+    .mc { padding: 16px 22px; }
+    .st { font-size: 9.5pt; font-weight: 800; text-transform: uppercase; color: #162436; border-bottom: 2px solid #0ea5e9; padding-bottom: 3px; margin: 0 0 8px; }
+    .mt { font-size: 10.5pt; font-weight: 800; text-transform: uppercase; color: #162436; border-bottom: 2px solid #162436; padding-bottom: 3px; margin: 0 0 8px; }
+    .pill { display: inline-block; background: #e0f2fe; color: #0c4a6e; font-size: 8.2pt; font-weight: 600; padding: 2px 6px; border-radius: 3px; margin: 2px 3px 2px 0; }
+    @media print {
+      body { display: block; background: #fff; }
+      aside { display: none; }
+      .preview-wrap { padding: 0; background: #fff; }
+      .sheet { box-shadow: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h1>Resume Form Editor</h1>
+    <p class="sub">No HTML or terminal needed. Edit fields below, then Download JSON or Print to PDF.</p>
+    <label>Full Name</label><input id="f-name" value="Alex Rivera">
+    <label>Headline</label><input id="f-role" value="AI / LLM Engineer | Senior Software Engineer">
+    <label>Phone (kept local only)</label><input id="f-phone" value="+61 400 000 000">
+    <label>Email (kept local only)</label><input id="f-email" value="alex.rivera@example.com">
+    <label>Location &amp; Visa</label><input id="f-loc" value="Melbourne, VIC | Australian Citizen">
+    <label>GitHub URL</label><input id="f-gh" value="github.com/alex-rivera-example">
+    <label>Profile Summary</label><textarea id="f-summary">Senior software engineer and AI/LLM builder shipping production platforms, agent harnesses, MCP servers, and retrieval-augmented debugging tools.</textarea>
+    <label>AI &amp; LLM Skills (comma-separated)</label><textarea id="f-skills">Agent Harnesses, Eval Harnesses, MCP Servers, LangGraph, Vector Embeddings, Tool Calling, RAG, Python, SQLite FTS5</textarea>
+    <div class="btn-row">
+      <button onclick="window.print()">Print / Save PDF</button>
+      <button class="sec" onclick="downloadJson()">Download JSON</button>
+    </div>
+  </aside>
+  <div class="preview-wrap">
+    <div class="sheet">
+      <div class="hero">
+        <div>
+          <h2 id="p-name"></h2>
+          <div class="role" id="p-role"></div>
+        </div>
+        <div class="contact" id="p-contact"></div>
+      </div>
+      <div class="grid">
+        <div class="sb">
+          <div class="st">AI &amp; LLM Skills</div>
+          <div id="p-skills"></div>
+        </div>
+        <div class="mc">
+          <div class="mt">Profile</div>
+          <p id="p-summary" style="font-size:9.5pt;line-height:1.45;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const ids = ['name','role','phone','email','loc','gh','summary','skills'];
+    function sync() {
+      const get = id => document.getElementById('f-' + id).value;
+      document.getElementById('p-name').textContent = get('name');
+      document.getElementById('p-role').textContent = get('role');
+      document.getElementById('p-summary').textContent = get('summary');
+      const c = document.getElementById('p-contact');
+      c.textContent = '';
+      [get('phone') + ' | ' + get('email'), get('loc'), get('gh')].forEach((line, i) => {
+        if (i) c.appendChild(document.createElement('br'));
+        c.appendChild(document.createTextNode(line));
+      });
+      const sk = document.getElementById('p-skills');
+      sk.textContent = '';
+      get('skills').split(',').map(s => s.trim()).filter(Boolean).forEach(s => {
+        const span = document.createElement('span');
+        span.className = 'pill';
+        span.textContent = s;
+        sk.appendChild(span);
+      });
+    }
+    function downloadJson() {
+      const payload = {
+        name: document.getElementById('f-name').value,
+        role_headline: document.getElementById('f-role').value,
+        github_display: document.getElementById('f-gh').value,
+        summary: document.getElementById('f-summary').value,
+        ai_skills: document.getElementById('f-skills').value.split(',').map(s => s.trim()).filter(Boolean)
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'resume.data.json';
+      a.click();
+    }
+    ids.forEach(id => document.getElementById('f-' + id).addEventListener('input', sync));
+    sync();
+  </script>
+</body>
+</html>

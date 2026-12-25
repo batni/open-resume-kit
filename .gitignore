@@ -1,0 +1,6 @@
+contact.local.json
+resume.html
+resume.pdf
+__pycache__/
+*.pyc
+.DS_Store
